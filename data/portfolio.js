@@ -497,7 +497,7 @@ window.PORTFOLIO = {
       ],
       engineering: [
         { title: "Downloaded once, then offline", text: "A download manager fetches the videos, coin artwork and map backgrounds for the chosen language and orientation. On later launches it compares file URLs, so only what changed on the server is fetched again." },
-        { title: "Catching a damaged video", text: "The size of each video is saved when it is downloaded. Before the file is used again its size is compared with that record, and a broken or incomplete one is deleted and fetched again." },
+        { title: "Catching a damaged video", text: "The size of each video is saved when it is downloaded. At launch and before playing, the file is compared with that record. A broken or incomplete one is removed instead of being played, and the download page fetches it again." },
         { title: "When phone and server disagree", text: "Progress is kept per child on the phone and on the server. The two are merged day by day: the higher count wins, and never more than two." },
         { title: "Reminders under battery saving", text: "Reminders use alarm-clock scheduling with time zones and are registered again each time the app starts. The parent is warned when Android battery saving would block them." },
         { title: "Two orientations, two maps", text: "Portrait and landscape each have their own positions for the days of the month, and their own videos." },
@@ -668,7 +668,7 @@ window.PORTFOLIO = {
       ],
       engineering: [
         { title: "One codebase, seven flavors", text: "Each Android flavor has its own application ID, name and signing key. The generic one also reads its colours and logo from the workspace while it runs, so a company gets its own look without a build of its own." },
-        { title: "One rule for every menu", text: "A menu opens only when the workspace has the module and the user has the right. The drawer and the route guards ask the same access policy, so a screen cannot be reached by another path." },
+        { title: "One rule for every menu", text: "A menu opens only when the workspace has the module and the user has the right. The drawer and the route guards ask the same access policy." },
         { title: "A count survives a lost signal", text: "Each count gets its own ID and is saved on the phone before it is sent. If sending fails it stays in the list, and a later sync sends it again under the same ID." },
         { title: "Fast scanning, one request at a time", text: "Scans made while a request is on its way wait and leave together in the next batch. A failed batch is retried with the same ID, so the server can recognise it." },
         { title: "Whole journeys, no server", text: "Of the 2,600 test cases, more than 600 are flows that boot the real app and replace only the network with an in-memory fake. A call the fake does not know is reported as a failure." },
