@@ -16,6 +16,7 @@
    - name       display name; `title` is the same with an optional *accent*
    - nameAr     optional Arabic name, drawn large behind the title
    - group      optional small label, e.g. the product family
+   - kind       a few words under the name in the project index
    - hook       optional end of the hero sentence "I build apps that help people …"
    - color      accent colour (hex). Used for glow and highlights on a dark page,
                 so pick the brand's most vivid colour. Too-dark colours are
@@ -25,8 +26,13 @@
    - screens    screenshots; when present they replace the splash and cycle
    - tagline, summary (string or array of paragraphs)
    - meta       [{ label, value }]  role, company, period, platforms …
+   - facts      [{ value, label }]  up to 4 numbers, counted in the code
+   - challenge  string              what makes the product hard to get right
+   - journeys   [{ label, steps: [{ title, text }] }]  "How it works". The steps
+                also play inside the phone; `label` is the tab name, needed
+                only when there is more than one journey
    - highlights [{ title, text }]   user-facing features
-   - engineering [string]           "under the hood" notes
+   - engineering [{ title, text }]  "under the hood" notes (a plain string works too)
    - stack      [string]
    - badges     [string]            up to 3 short labels floating by the mock-up
    - links      [{ label, url, kind }]  kind: appstore | play | github | web
@@ -102,7 +108,7 @@ window.PORTFOLIO = {
         period: "2021 — Present",
         role: "Freelance Flutter Developer",
         company: "Your System OÜ · Remote, France",
-        text: "Delivered 5+ apps, among them Dr. Bob and a wholesale ordering app published under four brands from one codebase. Now rebuilding that platform as Your System, a multi-tenant app with flavors and about 1,400 automated tests.",
+        text: "Delivered 5+ apps, among them Dr. Bob and a wholesale ordering app published under four brands from one codebase. Now rebuilding that platform as Your System, a multi-tenant app with flavors and more than 2,600 automated tests.",
       },
       {
         period: "2020 — 2021",
@@ -157,6 +163,7 @@ window.PORTFOLIO = {
       title: "Dome*Care*",
       nameAr: "دوم كير",
       group: "DomeCare platform · Patient app",
+      kind: "Healthcare for patients",
       hook: "see a doctor.",
       color: "#5B95FF",
       splash: "#065EEA",
@@ -173,6 +180,24 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025 — Present" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "5", label: "Kinds of care to find" },
+        { value: "4", label: "Health calculators" },
+        { value: "2", label: "Languages, with RTL" },
+      ],
+      challenge:
+        "Finding care, booking it, keeping the reports and remembering the medicine are four different jobs. The app has to hold them together, for one person or for a whole family, in two languages that read in opposite directions.",
+      journeys: [
+        {
+          steps: [
+            { title: "Search for care", text: "Filter doctors, clinics, labs, radiology centres and pharmacies, or look around on the map." },
+            { title: "Book a free slot", text: "Open the doctor's calendar, choose a time that is still free and send the booking." },
+            { title: "Follow the visit", text: "The booking stays in the app, where the patient can follow it." },
+            { title: "Read the report", text: "Diagnoses, medications, allergies and follow-ups, grouped by the doctor who wrote them." },
+            { title: "Take the medicine", text: "Order it to an address and set reminders, even for several medications at once." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Find care on a map", text: "Search doctors and facilities with filters, or browse a Google Map with its own marker for each kind of facility." },
         { title: "Book appointments", text: "Pick a doctor, choose a free slot on the calendar and follow the booking." },
@@ -182,11 +207,11 @@ window.PORTFOLIO = {
         { title: "Family accounts", text: "Add relatives and manage their health profiles from one login." },
       ],
       engineering: [
-        "Clean architecture per feature (data, domain, presentation) with use cases, Bloc and Cubit, and get_it for dependency injection.",
-        "One Dio-based HTTP layer that turns timeouts, socket errors and server errors into typed failures.",
-        "Phone OTP sign-in, biometrics through local_auth, Firebase push shown with local notifications.",
-        "Arabic and English with full right-to-left layouts.",
-        "Azure Pipelines release build: environment switch, build number bump, signed APK to Firebase App Distribution.",
+        { title: "Three layers in every feature", text: "Data, domain and presentation are kept apart. Use cases hold the rules, Bloc and Cubit drive the screens, and get_it wires them together." },
+        { title: "One place for network errors", text: "A single Dio-based HTTP layer turns timeouts, socket errors and server errors into typed failures, so a screen handles a known case instead of a raw exception." },
+        { title: "Sign-in and alerts", text: "Phone sign-in with a one-time code, biometrics through local_auth, and Firebase push shown with local notifications." },
+        { title: "Two reading directions", text: "Arabic and English, with full right-to-left layouts and not only translated text." },
+        { title: "Releases from a pipeline", text: "Azure Pipelines switches the environment, raises the build number and sends a signed APK to Firebase App Distribution." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "get_it", "Dio", "Google Maps", "Firebase", "fl_chart", "speech_to_text", "Barcode scanner", "easy_localization"],
       badges: ["Voice & barcode drug search", "Arabic + English, RTL", "Live on both stores"],
@@ -205,6 +230,7 @@ window.PORTFOLIO = {
       title: "DomeCare *Clinic*",
       nameAr: "دوم كير",
       group: "DomeCare platform · Doctor app",
+      kind: "Clinic management for doctors",
       hook: "run a clinic.",
       color: "#4DBBFF",
       splash: "#065EEA",
@@ -221,6 +247,24 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025 — Present" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "25", label: "Bloc and Cubit classes" },
+        { value: "5", label: "Ways to find a drug" },
+        { value: "2", label: "Languages, with RTL" },
+      ],
+      challenge:
+        "The calendar, the patient's file and the prescription all belong to the same visit. On a phone they have to follow one another naturally, with a full drug database behind them that a doctor can filter or simply scan.",
+      journeys: [
+        {
+          steps: [
+            { title: "Set the hours", text: "Working hours and session length are set by the doctor and shape the clinic's schedule." },
+            { title: "Answer requests", text: "Approve or reject each request, book a patient directly, or cancel several visits at once." },
+            { title: "Open the file", text: "Health info, current medications and past prescriptions of the patient, on DomeCare or outside it." },
+            { title: "Write the prescription", text: "Search the drug database, or scan a box, and add each medicine to the patient's prescription." },
+            { title: "Keep it as a template", text: "A prescription the doctor writes often is saved once and used again for the next case." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Appointment calendar", text: "Approve or reject requests, book a patient into a free slot, or cancel several appointments at once." },
         { title: "Clinic schedule", text: "Working hours and session length, set by the doctor." },
@@ -230,11 +274,11 @@ window.PORTFOLIO = {
         { title: "Verified doctors", text: "Sign-up with an account type, a degree upload, certificates and specialties." },
       ],
       engineering: [
-        "Clean architecture per feature, with use cases returning Either<Failure, T> and 25 Bloc and Cubit classes on top.",
-        "A Dio HTTP manager maps timeouts, connection errors and HTTP status codes to typed failures.",
-        "Biometrics through local_auth, Firebase push shown with local notifications.",
-        "Arabic and English with full right-to-left layouts.",
-        "Azure Pipelines release build to Firebase App Distribution, with the version bump pushed back to the repo.",
+        { title: "Results, not exceptions", text: "Each use case returns Either<Failure, T>: a result or a typed failure. 25 Bloc and Cubit classes sit on top and only translate that into screens." },
+        { title: "One HTTP manager", text: "Timeouts, connection errors and HTTP status codes are mapped to typed failures in a single place, built on Dio." },
+        { title: "Quick and private access", text: "Biometrics through local_auth, and Firebase push shown with local notifications." },
+        { title: "Two reading directions", text: "Arabic and English, with full right-to-left layouts." },
+        { title: "Releases from a pipeline", text: "Azure Pipelines builds the release for Firebase App Distribution and pushes the version bump back to the repository." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "get_it", "Dio", "dartz", "Google Maps", "Firebase", "Barcode scanner", "table_calendar", "easy_localization"],
       badges: ["Prescription templates", "Barcode drug lookup", "Live on both stores"],
@@ -253,6 +297,7 @@ window.PORTFOLIO = {
       title: "DomeCare *Pharma*",
       nameAr: "دوم كير",
       group: "DomeCare platform · B2B ordering",
+      kind: "Pharmacy and warehouse ordering",
       hook: "stock a pharmacy.",
       color: "#FCA100",
       splash: "#065EEA",
@@ -269,6 +314,35 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025 — Present" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "~170", label: "Use cases" },
+        { value: "44", label: "Blocs and Cubits" },
+        { value: "2", label: "Account types, one app" },
+      ],
+      challenge:
+        "Two very different users share this app, and the connection cannot be taken for granted. An order has to reach the warehouse live and be handled by one person only, while a pharmacy must still be able to search and fill a cart with no signal at all.",
+      journeys: [
+        {
+          label: "Pharmacy",
+          steps: [
+            { title: "Find the drug", text: "Search the catalogue and compare which warehouses have it, online or from the copy on the phone." },
+            { title: "Check the offers", text: "See the discounts each warehouse has published before deciding where to order." },
+            { title: "Fill a cart", text: "Build a cart alone, or a shared one. A cart can also be filled with no connection." },
+            { title: "Place the order", text: "Check out, and the request appears at the warehouse in real time." },
+            { title: "Return if needed", text: "An order that has to go back is returned from the app as well." },
+          ],
+        },
+        {
+          label: "Warehouse",
+          steps: [
+            { title: "An order arrives", text: "It shows up live, with a time limit to accept it." },
+            { title: "One person takes it", text: "The order is locked while someone handles it, so two people do not work on the same request." },
+            { title: "Keep stock current", text: "Quantities are managed in the same app that receives the orders." },
+            { title: "Publish an offer", text: "Step by step: the items, the discount values, then the expiry date." },
+            { title: "Run the sales team", text: "Add representatives and set profit margins per product, per drug or by a custom rule." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Live order requests", text: "Warehouses get incoming orders in real time, with a time limit to accept and a lock so only one person handles each order." },
         { title: "Pharmacy ordering", text: "Browse warehouses, compare where a drug is available, fill a cart or a shared cart, check out and return orders." },
@@ -278,11 +352,11 @@ window.PORTFOLIO = {
         { title: "Offline mode", text: "Download a data snapshot, then search drugs, offers and warehouses and build a cart with no connection." },
       ],
       engineering: [
-        "The bundled catalogue is AES-decrypted, unzipped and imported into an encrypted SQLCipher database, then kept fresh with incremental pulls.",
-        "A SignalR hub carries order lock, unlock and preview events as broadcast streams.",
-        "Deep links into products, offers, warehouses, orders and notifications; home-screen quick actions that depend on the account type.",
-        "Clean architecture per feature with about 170 use cases, 15 Blocs and 29 Cubits.",
-        "Azure Pipelines release build to Firebase App Distribution.",
+        { title: "A catalogue that works offline", text: "The bundled catalogue is AES-decrypted, unzipped and imported into an encrypted SQLCipher database, then kept fresh with incremental pulls instead of full downloads." },
+        { title: "Two people, one order", text: "A SignalR hub sends lock, unlock and preview events as broadcast streams, so the other screens learn that an order is taken." },
+        { title: "Straight to the right screen", text: "Deep links open products, offers, warehouses, orders and notifications. Home-screen quick actions change with the account type." },
+        { title: "Room to grow", text: "Clean architecture per feature, with about 170 use cases, 15 Blocs and 29 Cubits." },
+        { title: "Releases from a pipeline", text: "Azure Pipelines builds each release and sends it to Firebase App Distribution." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "SignalR", "Drift", "SQLCipher", "Dio", "Firebase", "app_links", "Google Maps", "Barcode scanner"],
       badges: ["Offline-first, encrypted", "Real-time via SignalR", "Two account types"],
@@ -298,6 +372,7 @@ window.PORTFOLIO = {
       title: "Mosa*fer*",
       nameAr: "مسافر",
       group: "Travel · Bus tickets",
+      kind: "Bus tickets between cities",
       hook: "catch a bus.",
       color: "#00FFB0",
       splash: "#1D243A",
@@ -315,6 +390,25 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025 — Present" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "1,000+", label: "Automated tests" },
+        { value: "140", label: "Test files" },
+        { value: "9", label: "Feature modules" },
+        { value: "3", label: "Steps to book" },
+      ],
+      challenge:
+        "A seat can be sold only once, and a payment can stay pending, fail or be cancelled. The booking has to hold the seat while the passenger pays, release it if they leave, and always end in a state the passenger understands.",
+      journeys: [
+        {
+          steps: [
+            { title: "Choose a trip", text: "Search by route and date to see the buses between two governorates." },
+            { title: "Pick the seats", text: "Tap free seats on a live seat map. They are held while the booking is being completed." },
+            { title: "Add passengers", text: "Fill in the people who will travel on those seats." },
+            { title: "Pay", text: "Pay online inside the app, or by Sham Cash with the receipt uploaded." },
+            { title: "Travel", text: "The ticket is on the phone with its status and barcode, ready to share or save as a PDF." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Seat map booking", text: "Three steps: seats, passengers, payment. Seats are held during checkout and released if the passenger backs out." },
         { title: "Online payment", text: "Pay through Paymera in an in-app web view or by Sham Cash with a receipt upload. Pending, failed and cancelled payments each have their own path." },
@@ -324,12 +418,12 @@ window.PORTFOLIO = {
         { title: "Light and dark", text: "Two full themes, two languages and right-to-left layouts throughout." },
       ],
       engineering: [
-        "Feature-first clean architecture across nine features: data sources, repositories, use cases, Blocs.",
-        "Errors as values: one HTTP manager throws typed failures and every layer above it returns Either.",
-        "auto_route navigation behind an auth guard. An expired session is handled once, even when several requests fail together.",
-        "I wrote the test suite: more than 1,000 unit, bloc and widget test cases in 140 files (flutter_test, mocktail, bloc_test).",
-        "Azure Pipelines runs analysis and the whole test suite before any release build, then ships to Firebase App Distribution.",
-        "Token in secure storage, Crashlytics and Analytics, R8-minified release builds.",
+        { title: "Errors as values", text: "One HTTP manager throws typed failures, and every layer above it returns Either. A payment that fails is a case the code must handle, not an exception it can forget." },
+        { title: "A session that expires once", text: "auto_route guards the signed-in screens. When several requests fail together because the session ended, the expiry is handled once and not once per request." },
+        { title: "A full test suite", text: "I wrote the test suite: more than 1,000 unit, bloc and widget test cases in 140 files, with flutter_test, mocktail and bloc_test." },
+        { title: "Nothing ships untested", text: "Azure Pipelines runs the analysis and the whole test suite before any release build, then sends the build to Firebase App Distribution." },
+        { title: "Nine separate features", text: "Feature-first clean architecture: each feature has its own data sources, repositories, use cases and Blocs." },
+        { title: "Release hygiene", text: "The token lives in secure storage, Crashlytics and Analytics report from the field, and release builds are minified with R8." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "auto_route", "get_it", "Dio", "dartz", "Firebase", "Secure storage", "pdfrx", "mocktail", "bloc_test"],
       badges: ["1,000+ automated tests", "Seat map checkout", "Light + dark, RTL"],
@@ -345,6 +439,7 @@ window.PORTFOLIO = {
       title: "Dr. *Bob*",
       nameAr: "د. بوب",
       group: "Kids · Oral hygiene",
+      kind: "Tooth-brushing game for kids",
       hook: "brush their teeth.",
       color: "#FFD700",
       splash: "#FFFFFF",
@@ -353,7 +448,7 @@ window.PORTFOLIO = {
       screens: [],
       tagline: "A brushing coach for children: two minutes, twice a day, and a gold coin to earn.",
       summary: [
-        "Dr. Bob turns tooth-brushing into a daily game. Each child has a profile and a month drawn as a map, one stop per day. Tapping today starts a two-minute session led by a video, and the day's coin turns from silver to gold once both sessions are done.",
+        "Dr. Bob turns tooth-brushing into a daily game. Each child has a profile and a month drawn as a map, one stop per day. Tapping today starts a session of about two minutes, led by a video, and the day's coin turns from silver to gold once both sessions are done.",
         "Parents manage their children from one account, set reminders and follow the month in a brushing history. A dentist's number, typed in or scanned from a QR code, loads the videos prepared for that dentist. Everything is downloaded once, so sessions also work offline, in Arabic, English and French.",
       ],
       meta: [
@@ -362,21 +457,51 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025 — 2026" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "2", label: "Brushings for a gold coin" },
+        { value: "3", label: "Languages" },
+        { value: "10", label: "Reminders per child" },
+        { value: "8", label: "Avatars to choose from" },
+      ],
+      challenge:
+        "Brushing is the same short routine every day, which is exactly what a child loses interest in. The app has to make it something to come back for, keep working without a connection, and leave parents with a record they can follow.",
+      journeys: [
+        {
+          label: "Child",
+          steps: [
+            { title: "Open the month", text: "A map with one coin for every day. It scrolls to today, and today's coin is the only one that can be tapped." },
+            { title: "Brush with the video", text: "A full-screen video sets the pace for about two minutes, and the screen stays awake." },
+            { title: "Win half a coin", text: "After the first brushing, the silver coin of the day turns half gold." },
+            { title: "Finish the coin", text: "The second brushing of the day turns it fully gold." },
+            { title: "Watch the month fill up", text: "The history counts brushings, perfect days and partial days." },
+          ],
+        },
+        {
+          label: "Parent",
+          steps: [
+            { title: "Start right away", text: "Begin as a guest or with an account, then choose the language and the orientation." },
+            { title: "Add the children", text: "A name and an avatar for each child, all under one account." },
+            { title: "Download once", text: "Videos and pictures are saved on the phone, so brushing also works offline." },
+            { title: "Add the dentist", text: "Type the dentist's number or scan the QR code to load the videos prepared for that dentist." },
+            { title: "Set the reminders", text: "Up to ten times a day, separately for each child." },
+          ],
+        },
+      ],
       highlights: [
         { title: "A map of the month", text: "Every day is a stop on the map. Tap today to brush and watch its coin go from silver to half gold to gold." },
-        { title: "Guided two-minute sessions", text: "A video leads the session, and the screen stays awake until the two minutes are up." },
+        { title: "Guided sessions", text: "A full-screen video leads each session of about two minutes, and the screen stays awake until it ends." },
         { title: "A profile for each child", text: "Parents add children with a name and an avatar under one account, or start as a guest and sign in later." },
-        { title: "Brushing history", text: "The piggy bank opens the month at a glance: sessions, perfect days and partial days, synced with the account." },
-        { title: "Daily reminders", text: "Up to ten reminder times per child, with a test button to check that notifications arrive." },
+        { title: "Brushing history", text: "The coin counter opens the month at a glance: sessions, perfect days and partial days, synced with the account." },
+        { title: "Daily reminders", text: "Up to ten reminder times for each child, with a warning when the phone's battery saving would block them." },
         { title: "The dentist's content", text: "Type the dentist's number or scan the QR code to load the videos set up for that dentist." },
       ],
       engineering: [
-        "A download manager fetches the videos, coin artwork and map layouts for the chosen language and orientation, and compares file URLs on later launches to pick up changes on the server.",
-        "Videos are streamed to a temporary file and checked against their expected size, so a broken download is deleted and fetched again instead of being played.",
-        "The session timer follows the wall clock. Progress is stored per child on the device and merged with the server's month after each session.",
-        "Reminders use alarm-clock scheduling with time zones, are registered again each time the app starts, and warn the parent when Android battery saving would block them.",
-        "Firebase push feeds an in-app inbox with an unread badge, paging and delete.",
-        "Portrait and landscape each have their own map layout and their own videos.",
+        { title: "Downloaded once, then offline", text: "A download manager fetches the videos, coin artwork and map backgrounds for the chosen language and orientation. On later launches it compares file URLs, so only what changed on the server is fetched again." },
+        { title: "Catching a damaged video", text: "The size of each video is saved when it is downloaded. Before the file is used again its size is compared with that record, and a broken or incomplete one is deleted and fetched again." },
+        { title: "When phone and server disagree", text: "Progress is kept per child on the phone and on the server. The two are merged day by day: the higher count wins, and never more than two." },
+        { title: "Reminders under battery saving", text: "Reminders use alarm-clock scheduling with time zones and are registered again each time the app starts. The parent is warned when Android battery saving would block them." },
+        { title: "Two orientations, two maps", text: "Portrait and landscape each have their own positions for the days of the month, and their own videos." },
+        { title: "An inbox behind every push", text: "Firebase push feeds an in-app inbox with an unread badge, paging and delete." },
       ],
       stack: ["Flutter", "Dart", "Cubit", "Dio", "Firebase Messaging", "Local notifications", "video_player", "mobile_scanner", "audioplayers", "easy_localization"],
       badges: ["Two minutes, twice a day", "Works offline", "Live on both stores"],
@@ -395,6 +520,7 @@ window.PORTFOLIO = {
       title: "Sham*iate*",
       nameAr: "شاميات",
       group: "White-label · B2B ordering",
+      kind: "Wholesale ordering for shops",
       hook: "fill their shelves.",
       color: "#2AC06B",
       splash: "#005826",
@@ -403,7 +529,7 @@ window.PORTFOLIO = {
       tagline: "A wholesale ordering app for shops, published under four brands from one codebase.",
       summary: [
         "Shamiate lets shop owners order from a wholesaler on their phone. They browse the catalogue by category or brand, scan a barcode to find a product, fill a cart and confirm the order. Invoices stay in the app, each with its PDF.",
-        "The same code is also on Google Play as Souk Delices, MKS Pharma and Maison Luxury, each with its own name, colours and catalogue. It began in 2021 as a procurement and inventory tool with requests for quotation, approval workflows and web-socket chat, before it became the ordering app it is today.",
+        "The app is also on Google Play as Souk Delices, MKS Pharma and Maison Luxury, each with its own name, colours and catalogue, and with the features that brand uses. It began in 2021 as a procurement and inventory tool with requests for quotation, approval workflows and web-socket chat, before it became the ordering app it is today.",
       ],
       meta: [
         { label: "Role", value: "Flutter Developer" },
@@ -411,21 +537,51 @@ window.PORTFOLIO = {
         { label: "Period", value: "2021 — 2026" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "4", label: "Brands on Google Play" },
+        { value: "10", label: "Feature modules" },
+        { value: "3", label: "Languages" },
+        { value: "2021", label: "In development since" },
+      ],
+      challenge:
+        "A shop owner wants to refill the shelves in a few minutes. Each wholesaler wants that same app under their own name, with their own colours, catalogue and features. The work has to serve both, without starting again for every brand.",
+      journeys: [
+        {
+          label: "Shop",
+          steps: [
+            { title: "Find the product", text: "Browse by category or brand, search by name, or scan a barcode." },
+            { title: "Set the quantity", text: "Straight from the list, up to what is in stock, and the cart counter follows." },
+            { title: "Check the cart", text: "Price per piece and per box, then the subtotal, taxes, delivery and total." },
+            { title: "Choose the shop", text: "An owner with several shops picks the one to deliver to, then confirms the order." },
+            { title: "Keep the invoice", text: "Filter invoices by payment status and download any of them as a PDF." },
+          ],
+        },
+        {
+          label: "Warehouse",
+          steps: [
+            { title: "Open an order", text: "The list shows the customer, the date and the status of each order to prepare." },
+            { title: "Scan a product", text: "Its line comes up. A product that is not in the order raises a warning." },
+            { title: "Enter what was picked", text: "The quantity cannot go above what the shop ordered." },
+            { title: "See what is missing", text: "Green for complete, orange for partial and red for nothing picked." },
+            { title: "Confirm", text: "The preparation is validated, and a supervisor can check it afterwards." },
+          ],
+        },
+      ],
       highlights: [
-        { title: "Catalogue", text: "Browse products by category or brand, search by name, and open each product's photos, variants and price per box." },
-        { title: "Scan to find", text: "Point the camera at a barcode to go straight to the product." },
+        { title: "Catalogue", text: "Browse by category or brand, or search by name. Each row has the photo, the price and the quantity to add, so a shop can order without leaving the list." },
+        { title: "Scan to find", text: "Point the camera at a barcode and the catalogue shows that product." },
         { title: "Cart and checkout", text: "Change quantities, see the subtotal, taxes and delivery, choose the shop to deliver to and confirm. A wishlist keeps products for later." },
         { title: "Invoices", text: "Go through past invoices and download any of them as a PDF." },
-        { title: "Order preparation", text: "Warehouse staff open an order, scan each product as it is picked and confirm the preparation." },
-        { title: "Business sign-up", text: "A company registers with its SIRET number, and numbers that are unknown or no longer active are refused." },
+        { title: "Order preparation", text: "Warehouse staff open an order, scan a product to find its line, enter the quantity picked and confirm the preparation." },
+        { title: "Business sign-up", text: "A company registers with its SIRET number. Sign-up goes on only when the number matches a company, whose name and address are then filled in." },
       ],
       engineering: [
-        "One codebase with a git branch per brand: each branch carries its own app name, bundle ID, icon, colours and server.",
-        "Feature folders, each with a repository and a Bloc or Cubit: catalogue, cart, wishlist, invoices, preparation, sign-up and settings.",
-        "The interface follows the language saved on the user's account, in French, English and Arabic.",
-        "Typed JSON models generated with json_serializable, and barcode scanning through mobile_scanner.",
-        "Earlier generations in the same repository covered procurement: direct, solo and collaborative requests, vendor proposals, purchase orders, receiving, stock operations and multi-step approval cycles.",
-        "Its successor is Your System, where build flavors replace the branches.",
+        { title: "Four brands from one base", text: "Each brand has its own git branch, with its app name, bundle ID, icon, colours and server, and shows only the features it uses. The successor, Your System, replaces the branches with build flavors." },
+        { title: "One scanner, two jobs", text: "A single scanner screen hands the code to whoever opened it: the catalogue searches with it, the preparation finds an order line. It accepts one detection per tap, so a product is not read twice." },
+        { title: "The language follows the account", text: "At launch the app asks for the language saved on the account and falls back to the last one used on the phone. Changing it in the settings saves it on the account too." },
+        { title: "Only companies can sign up", text: "The lookup starts when the 14th digit of the SIRET number is typed. If a company is found, its name and billing address are filled in; if not, the sign-up stops there." },
+        { title: "Invoices behind the login", text: "The PDF is downloaded with the user's own session, then opened in the phone's viewer." },
+        { title: "A long history", text: "The first generations, from 2021, covered procurement: direct, solo and collaborative requests, vendor proposals, purchase orders, receiving, stock operations and multi-step approval cycles." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "Cubit", "Dio", "json_serializable", "mobile_scanner", "easy_localization", "cached_network_image", "Lottie"],
       badges: ["4 brands, one codebase", "Scan to find", "On Google Play"],
@@ -445,6 +601,7 @@ window.PORTFOLIO = {
       name: "Your System",
       title: "Your *System*",
       group: "Multi-tenant · Shop and stock",
+      kind: "Shop and stockroom in one app",
       hook: "run a warehouse.",
       color: "#6A8DFF",
       splash: "#102250",
@@ -453,7 +610,7 @@ window.PORTFOLIO = {
       tagline: "A wholesaler's shop and stockroom in one app, branded for each company that uses it.",
       summary: [
         "Your System is the mobile side of a business platform for wholesalers. Shops order from a catalogue and scan products straight into the cart. Stock staff use the same app to receive deliveries, count shelves, move stock between locations and prepare orders.",
-        "Each company is a workspace. The app takes its colours, logo and menus from the workspace it connects to, so one codebase gives a generic app and the branded Shamiate and Souk Delices builds. It is built to take over from the earlier per-brand apps.",
+        "Each company is a workspace, and the menus follow what that workspace uses. The generic app also takes its colours and logo from it, while branded builds such as Shamiate and Souk Delices come from the same codebase with their own look. It is built to take over from the earlier per-brand apps.",
       ],
       meta: [
         { label: "Role", value: "Flutter Developer" },
@@ -461,24 +618,65 @@ window.PORTFOLIO = {
         { label: "Period", value: "2026 — Present" },
         { label: "Platforms", value: "Android" },
       ],
+      facts: [
+        { value: "2,600+", label: "Automated tests" },
+        { value: "207", label: "Test files" },
+        { value: "23", label: "Feature modules" },
+        { value: "7", label: "Android flavors" },
+      ],
+      challenge:
+        "Shops, stock staff and managers open the same app, in companies with different modules, colours and rules. Each person should see only their own tools, and a weak signal in the stockroom should not cost anyone their work.",
+      journeys: [
+        {
+          label: "Order",
+          steps: [
+            { title: "Browse or search", text: "The catalogue opens as a list or as a grid, whichever suits the shop." },
+            { title: "Scan to add", text: "A scan adds the product to the cart or simply opens it, depending on the workspace setting." },
+            { title: "Adjust the cart", text: "Order by the piece or by the box, and change quantities at any time." },
+            { title: "Confirm", text: "Check the totals on one last screen before the order leaves." },
+            { title: "Reopen it later", text: "Past orders stay in the app, each with a summary to print." },
+          ],
+        },
+        {
+          label: "Receive",
+          steps: [
+            { title: "Open the delivery", text: "Choose one that is expected, or create it from the supplier." },
+            { title: "Scan to find the line", text: "The product just unpacked comes up in the list." },
+            { title: "Enter what arrived", text: "Quantities, with lots and packs where the product needs them." },
+            { title: "Mark what did not", text: "Missing products are recorded in the same place." },
+            { title: "Close the receipt", text: "Confirm it for the office or validate the stock, depending on the user's rights." },
+          ],
+        },
+        {
+          label: "Count",
+          steps: [
+            { title: "Open the session", text: "Staff see the stock counts assigned to them." },
+            { title: "Scan the shelf", text: "The location's barcode opens the list of what should be there." },
+            { title: "Scan the product", text: "The entry sheet opens for that item." },
+            { title: "Enter the count", text: "With the lot or serial number, and a flag when something looks wrong." },
+            { title: "Send it", text: "A count that could not be sent stays on the phone, ready to sync later." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Shop and cart", text: "Browse the catalogue as a list or a grid, order by the piece or by the box, check out, and reopen past orders with a printable summary." },
         { title: "Scan to cart", text: "Each barcode scan adds a unit or a box to the cart, like a till, or simply finds the product, depending on the workspace setting." },
         { title: "Inventory and lots", text: "Edit products, prices, pack barcodes and shelf locations, and track lots with expiry and alert dates." },
         { title: "Stock counts", text: "Scan a location, count its lines by lot or serial number, flag anomalies, and sync counts that are still waiting to be sent." },
         { title: "Receiving and transfers", text: "Receive a delivery line by line with lots and packs, or move stock from one location to another." },
-        { title: "Order preparation", text: "Open an order, scan each product as it is picked and validate the preparation." },
+        { title: "Order preparation", text: "Open an order, scan a product to bring up its line, enter the quantity and validate the preparation." },
       ],
       engineering: [
-        "Three Android flavors from one codebase: the generic app, Shamiate and Souk Delices, each with its own application ID, name and signing key. The workspace is fixed at build time or typed in at login.",
-        "A menu opens only when the workspace has the module and the user has the right, checked by one access policy and by guards on the routes.",
-        "Clean architecture across 19 features: Retrofit clients, repositories returning Either, use cases and Cubits. A test fails the build when a feature imports another feature's internals.",
-        "About 1,400 test cases in 112 files: unit, bloc and widget tests, plus whole-app flows that boot the real app against an in-memory fake API.",
-        "GitHub Actions checks formatting, analysis and every test on each push, and a second workflow builds the signed app bundle.",
-        "Session token in the platform keystore, crash reports to Sentry only in builds that opt in, and Arabic, English and French throughout.",
+        { title: "One codebase, seven flavors", text: "Each Android flavor has its own application ID, name and signing key. The generic one also reads its colours and logo from the workspace while it runs, so a company gets its own look without a build of its own." },
+        { title: "One rule for every menu", text: "A menu opens only when the workspace has the module and the user has the right. The drawer and the route guards ask the same access policy, so a screen cannot be reached by another path." },
+        { title: "A count survives a lost signal", text: "Each count gets its own ID and is saved on the phone before it is sent. If sending fails it stays in the list, and a later sync sends it again under the same ID." },
+        { title: "Fast scanning, one request at a time", text: "Scans made while a request is on its way wait and leave together in the next batch. A failed batch is retried with the same ID, so the server can recognise it." },
+        { title: "Whole journeys, no server", text: "Of the 2,600 test cases, more than 600 are flows that boot the real app and replace only the network with an in-memory fake. A call the fake does not know is reported as a failure." },
+        { title: "Boundaries kept by a test", text: "Clean architecture across 23 features: Retrofit clients, repositories returning Either, use cases and Cubits. A test fails when one feature imports another's internals." },
+        { title: "Checked on every push", text: "GitHub Actions runs formatting, analysis and every test, and a second workflow builds the signed app bundle. The session token stays in the platform keystore, and crash reports go to Sentry only in builds that opt in." },
       ],
       stack: ["Flutter", "Dart", "Cubit", "auto_route", "injectable", "Retrofit", "dartz", "Hive", "Secure storage", "Sentry", "mocktail", "GitHub Actions"],
-      badges: ["About 1,400 tests", "3 Android flavors", "Branding per workspace"],
+      badges: ["2,600+ tests", "7 Android flavors", "Branding per workspace"],
       links: [],
     },
 
@@ -491,6 +689,7 @@ window.PORTFOLIO = {
       title: "Cru*iz*",
       nameAr: "كروز",
       group: "Mobility · Car rental",
+      kind: "Car rental marketplace",
       hook: "rent a car.",
       color: "#FF4747",
       splash: "#660202",
@@ -507,6 +706,36 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "17", label: "Feature modules" },
+        { value: "18", label: "Cubits" },
+        { value: "3", label: "Ways to search" },
+        { value: "2", label: "Roles, one app" },
+      ],
+      challenge:
+        "A renter and a host want different things from the same booking. The app has to verify both of them, carry the payment and let them talk. It began as two apps and became one, so both sides now have to fit in the same place.",
+      journeys: [
+        {
+          label: "Renter",
+          steps: [
+            { title: "Search nearby", text: "By city and dates, on the map, or with filters for price, make, seats, fuel and gearbox." },
+            { title: "Plan the trip", text: "Set dates and times, then pick the car up or have it delivered to a point on the map." },
+            { title: "Send the request", text: "The total is shown before anything is sent, and the host answers from their side." },
+            { title: "Pay in the app", text: "Once the host accepts, the payment page opens inside the app and the booking joins the upcoming trips." },
+            { title: "Drive, then rate", text: "Message the host with text, photos and files, then rate the trip." },
+          ],
+        },
+        {
+          label: "Host",
+          steps: [
+            { title: "Prove who you are", text: "Hosts and renters both verify their identity with documents." },
+            { title: "List the car", text: "Photos from every side, existing damage, documents and the kilometres allowed." },
+            { title: "Set the terms", text: "Discounts, cancellation terms, and the dates when the car is not available." },
+            { title: "Answer requests", text: "Accept or decline each booking and sort out the details in the chat." },
+            { title: "Follow the income", text: "See profit month by month and keep the payout account up to date." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Search three ways", text: "By city and dates, on a Google Map, or through filters for price, type, make, seats, year, fuel and gearbox." },
         { title: "Book with delivery", text: "Pick trip dates and times, choose pickup or delivery to a point on the map, and see the total before sending the request." },
@@ -516,12 +745,11 @@ window.PORTFOLIO = {
         { title: "Host dashboard", text: "Accept or decline requests, see profit month by month and keep the bank account for payouts up to date." },
       ],
       engineering: [
-        "Feature-first clean architecture across 17 features: Retrofit clients, repositories returning Either, use cases and 18 Cubits, wired with get_it and injectable.",
-        "It started as two flavored apps on one codebase, one for renters and one for hosts. They were later merged into a single app that switches role with the account.",
-        "Real-time chat over Pusher private channels, authorised with the user's session.",
-        "Payment runs in a web view that watches the gateway's redirects to tell a paid booking from a cancelled one.",
-        "Sign-in by email, mobile number or Google account, Firebase push shown through local notifications, and Branch links that open a shared car in the app.",
-        "A small generator script scaffolds the folders and files of each new feature.",
+        { title: "Two apps became one", text: "It started as two flavored apps on one codebase, one for renters and one for hosts. They were later merged into a single app that switches role with the account." },
+        { title: "Knowing that a payment is done", text: "The payment runs in a web view that watches the gateway's redirects, which is how the app tells a paid booking from a cancelled one." },
+        { title: "Chat that stays private", text: "Messages travel over Pusher private channels, and each channel is authorised with the user's own session." },
+        { title: "Seventeen features, one shape", text: "Retrofit clients, repositories returning Either, use cases and 18 Cubits, wired with get_it and injectable. A small generator script scaffolds the files of each new feature." },
+        { title: "Many ways in", text: "Sign-in by email, mobile number or Google account, push shown through local notifications, and Branch links that open a shared car in the app." },
       ],
       stack: ["Flutter", "Dart", "Cubit", "auto_route", "injectable", "Retrofit", "dartz", "Hive", "Google Maps", "Pusher", "Firebase", "Branch"],
       badges: ["Renter and host in one app", "Real-time chat", "Arabic + English, RTL"],
@@ -537,6 +765,7 @@ window.PORTFOLIO = {
       title: "Grsh*aen*",
       nameAr: "قرشين",
       group: "Fintech · Savings groups",
+      kind: "Savings groups with a wallet",
       hook: "save together.",
       color: "#D98F39",
       splash: "#FFFFFF",
@@ -554,6 +783,36 @@ window.PORTFOLIO = {
         { label: "Period", value: "2025" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "40+", label: "Use cases" },
+        { value: "27", label: "Routes" },
+        { value: "9", label: "Cubits" },
+        { value: "2", label: "Steps to open a group" },
+      ],
+      challenge:
+        "A savings circle runs on trust: everyone keeps paying, and each member waits for their turn. The app has to show what is due, whose month it is and who is in the group, and to check people before they join.",
+      journeys: [
+        {
+          label: "Join a group",
+          steps: [
+            { title: "Find a group", text: "Filter by monthly amount, length and the nearest payout turn that is still free." },
+            { title: "Choose your month", text: "See the total, the instalment and the fees, then pick the month you want to be paid." },
+            { title: "Pass the checks", text: "Identity is confirmed through Nafath and financial standing is reviewed before approval." },
+            { title: "Pay every month", text: "Instalments are paid from the wallet, and each transaction is listed." },
+            { title: "Receive the pot", text: "When the turn comes, the whole amount arrives in the wallet, ready to withdraw to a bank account." },
+          ],
+        },
+        {
+          label: "Start a group",
+          steps: [
+            { title: "Set the plan", text: "Choose the amount, the number of members and the dates." },
+            { title: "Give it a face", text: "Add a picture and a colour, so the group is easy to recognise." },
+            { title: "Invite people", text: "Pick them from the phone's contacts and see who accepts." },
+            { title: "Manage requests", text: "Follow the join and leave requests, with a notification at each step." },
+            { title: "Go public", text: "Points from joining and completing groups unlock premium, and with it the right to open public groups." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Find a group", text: "Browse the newest savings groups and filter by monthly amount, length and the nearest free payout turn." },
         { title: "Choose your turn", text: "See the total, the monthly instalment and the fees, pick the month you want to be paid and send a join request." },
@@ -563,12 +822,12 @@ window.PORTFOLIO = {
         { title: "Points and premium", text: "Earn points for joining and completing groups. Enough points unlock the right to open public groups." },
       ],
       engineering: [
-        "Feature-first clean architecture: Retrofit clients, repositories returning Either, more than 40 use cases and 9 Cubits, wired with get_it and injectable.",
-        "Phone sign-up with one-time codes, a session cached in Hive, and auto_route navigation across 27 routes.",
-        "The Nafath step draws its waiting dial with a custom painter.",
-        "Wallet top-ups hand off to the payment provider's page through a link issued by the server.",
-        "Firebase push shown through local notifications, with an unread counter and a notification list.",
-        "Arabic and English with right-to-left layouts.",
+        { title: "Top-ups on the provider's page", text: "A wallet top-up opens the payment provider's own page through a link issued by the server." },
+        { title: "Waiting for Nafath", text: "Identity is confirmed in another app, so this one shows a waiting dial meanwhile, drawn with a custom painter." },
+        { title: "Predictable layers", text: "Retrofit clients, repositories returning Either, more than 40 use cases and 9 Cubits, wired with get_it and injectable." },
+        { title: "Sign-up and session", text: "Phone sign-up with one-time codes, a session cached in Hive, and auto_route navigation across 27 routes." },
+        { title: "Keeping members informed", text: "Firebase push shown through local notifications, with an unread counter and a notification list." },
+        { title: "Two reading directions", text: "Arabic and English, with right-to-left layouts." },
       ],
       stack: ["Flutter", "Dart", "Cubit", "auto_route", "injectable", "Retrofit", "dartz", "Hive", "Firebase Messaging", "flutter_contacts", "easy_localization"],
       badges: ["Nafath identity check", "In-app wallet", "Arabic + English, RTL"],
@@ -583,6 +842,7 @@ window.PORTFOLIO = {
       name: "Online-Gesund Messe",
       title: "Online-Gesund *Messe*",
       group: "Events · Online health fair",
+      kind: "Online health fair",
       color: "#8CC640",
       splash: "#18181A",
       icon: "assets/img/projects/online-messe/icon.png",
@@ -599,6 +859,25 @@ window.PORTFOLIO = {
         { label: "Period", value: "2024" },
         { label: "Platforms", value: "iOS · Android" },
       ],
+      facts: [
+        { value: "30+", label: "Screens" },
+        { value: "28", label: "Use cases" },
+        { value: "18", label: "Blocs and Cubits" },
+        { value: "3", label: "Ticket levels" },
+      ],
+      challenge:
+        "One fair, three kinds of ticket. The app has to recognise a ticket from its order number, open exactly what that ticket includes, and let a visitor upgrade without leaving the fair.",
+      journeys: [
+        {
+          steps: [
+            { title: "Enter the ticket", text: "The order number from the purchase email opens the fair. Looking around as a guest works too." },
+            { title: "Meet the exhibitors", text: "Browse from A to Z or by industry, then open products, gallery and contact details." },
+            { title: "Watch the lectures", text: "Follow the schedule day by day. Each day stays open for 24 hours, and VIP keeps the recordings." },
+            { title: "Ask an expert", text: "Watch the interviews and request a free consultation from an exhibitor." },
+            { title: "Take the offers home", text: "Collect discount codes, vouchers, free samples and gifts." },
+          ],
+        },
+      ],
       highlights: [
         { title: "Ticket check-in", text: "Enter the order number from the purchase email to verify a ticket, or upgrade later with a new one." },
         { title: "Exhibitors", text: "Browse exhibitors from A to Z, filter by industry, search with history, and open details, products, gallery and contact information." },
@@ -608,10 +887,10 @@ window.PORTFOLIO = {
         { title: "Account", text: "Sign up or continue as a guest, reset a password with a one-time code, and choose which notifications to receive." },
       ],
       engineering: [
-        "Layered clean architecture (data, domain, presentation) with Retrofit, 28 use cases and 18 Blocs and Cubits, wired with get_it and injectable.",
-        "auto_route navigation across more than 30 screens, with a German interface through easy_localization.",
-        "Lecture video through media_kit and chewie, audio through just_audio, with content locked by ticket level.",
-        "Firebase push shown through local notifications, and Firebase Analytics.",
+        { title: "Content that follows the ticket", text: "Lectures play as video through media_kit and chewie, and as audio through just_audio. What is locked depends on the visitor's ticket level." },
+        { title: "Layered and typed", text: "Data, domain and presentation layers with Retrofit, 28 use cases and 18 Blocs and Cubits, wired with get_it and injectable." },
+        { title: "More than 30 screens", text: "auto_route holds the navigation together, and easy_localization provides the German interface." },
+        { title: "Notifications and analytics", text: "Firebase push shown through local notifications, and Firebase Analytics." },
       ],
       stack: ["Flutter", "Dart", "Bloc", "auto_route", "injectable", "Retrofit", "dartz", "Firebase", "media_kit", "just_audio", "easy_localization"],
       badges: ["Three ticket levels", "In German", "Video and audio lectures"],

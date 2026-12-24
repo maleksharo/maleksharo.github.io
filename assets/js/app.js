@@ -119,7 +119,31 @@
 
   /* ---------- Mock-ups ---------- */
 
-  function phone(p) {
+  // The usage story of a project, as [{ label, steps: [{ title, text }] }].
+  const journeysOf = (p) =>
+    list(p.journeys)
+      .map((j) => ({ label: j.label, steps: list(j.steps) }))
+      .filter((j) => j.steps.length);
+
+  // Story slides shown inside the phone. They repeat the "How it works" list
+  // as large type; they are not app screens.
+  const storySlides = (p) =>
+    journeysOf(p)
+      .map((j, set) =>
+        j.steps
+          .map(
+            (s, i) => `<div class="pstep" data-set="${set}" data-step="${i}">
+              <div class="pstep__bars">${j.steps.map((_, k) => `<i${k <= i ? ' class="is-done"' : ""}></i>`).join("")}</div>
+              <span class="pstep__num">${pad2(i + 1)}</span>
+              <span class="pstep__title">${esc(s.title)}</span>
+              <span class="pstep__text">${esc(s.text)}</span>
+            </div>`
+          )
+          .join("")
+      )
+      .join("");
+
+  function phone(p, withStory) {
     const shots = list(p.screens);
     const inner = shots.length
       ? `<div class="phone__shots">${shots
@@ -143,6 +167,7 @@
         <span class="phone__island"></span>
         ${shots.length ? "" : '<div class="phone__status" aria-hidden="true"><span>9:41</span><i></i></div>'}
         ${inner}
+        ${withStory && !shots.length ? storySlides(p) : ""}
         <span class="phone__glare"></span>
       </div>
     </div>`;
@@ -182,7 +207,7 @@
     </div>`;
   }
 
-  const mockup = (p) => (p.type === "mobile" ? phone(p) : p.type === "web" ? browser(p) : terminal(p));
+  const mockup = (p) => (p.type === "mobile" ? phone(p, true) : p.type === "web" ? browser(p) : terminal(p));
 
   /* ---------- Small render pieces ---------- */
 
@@ -309,6 +334,10 @@
     const meta = list(p.meta).filter((m) => m && m.value);
     const highlights = list(p.highlights);
     const engineering = list(p.engineering);
+    const facts = list(p.facts);
+    const journeys = journeysOf(p);
+    const prev = featured[(i - 1 + total) % total];
+    const next = featured[(i + 1) % total];
     const badges = list(p.badges).slice(0, 3);
 
     return `
@@ -332,17 +361,60 @@
               : ""
           }
           ${
+            facts.length
+              ? `<dl class="facts" data-reveal>${facts
+                  .map((f) => `<div><dt class="mono">${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`)
+                  .join("")}</dl>`
+              : ""
+          }
+          ${
+            p.challenge
+              ? `<section class="challenge" data-reveal><h4 class="mono">The challenge</h4><p>${esc(p.challenge)}</p></section>`
+              : ""
+          }
+          ${
+            journeys.length
+              ? `<section class="journey" data-reveal>
+                  <header class="journey__head"><h4 class="mono">How it works</h4>${
+                    journeys.length > 1
+                      ? `<div class="tabs">${journeys
+                          .map(
+                            (j, k) =>
+                              `<button type="button" data-tab="${k}" aria-pressed="${k === 0}">${esc(j.label)}</button>`
+                          )
+                          .join("")}</div>`
+                      : ""
+                  }</header>
+                  ${journeys
+                    .map(
+                      (j, k) =>
+                        `<ol class="steps" data-set="${k}"${k ? " hidden" : ""}>${j.steps
+                          .map((s, n) => `<li data-step="${n}"><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`)
+                          .join("")}</ol>`
+                    )
+                    .join("")}
+                </section>`
+              : ""
+          }
+          ${
             highlights.length
-              ? `<ol class="hl" data-reveal>${highlights
+              ? `<section class="block" data-reveal><h4 class="mono">What it does</h4><ol class="hl">${highlights
                   .map((h) => `<li><b>${esc(h.title)}</b><span>${esc(h.text)}</span></li>`)
-                  .join("")}</ol>`
+                  .join("")}</ol></section>`
               : ""
           }
           ${
             engineering.length
-              ? `<div class="hood" data-reveal><h4 class="mono">Under the hood</h4><ul>${engineering
-                  .map((e) => `<li>${esc(e)}</li>`)
-                  .join("")}</ul></div>`
+              ? `<details class="hood" data-reveal>
+                  <summary><h4>Under the hood</h4><span class="mono">${engineering.length} notes</span><i class="row__plus" aria-hidden="true"></i></summary>
+                  <ul>${engineering
+                    .map((e) =>
+                      typeof e === "string"
+                        ? `<li><p>${esc(e)}</p></li>`
+                        : `<li><b>${esc(e.title)}</b><p>${esc(e.text)}</p></li>`
+                    )
+                    .join("")}</ul>
+                </details>`
               : ""
           }
           <div data-reveal>${chips(p.stack)}</div>
@@ -356,6 +428,15 @@
           </div>
         </div>
       </div>
+      ${
+        total > 1
+          ? `<nav class="pager" aria-label="After ${esc(p.name)}">
+              <a href="#p-${esc(prev.id)}" style="--c:${prev.tone}"><span class="mono">Previous</span><b>${esc(prev.name)}</b></a>
+              <a class="pager__all mono" href="#projects">All projects</a>
+              <a href="#p-${esc(next.id)}" style="--c:${next.tone}"><span class="mono">Next</span><b>${esc(next.name)}</b></a>
+            </nav>`
+          : ""
+      }
     </article>`;
   }
 
@@ -377,9 +458,24 @@
     </details>`;
   }
 
+  // Overview of every chapter, right under the section title.
+  const indexCard = (p, i) => `
+    <li data-reveal style="--c:${p.tone};--splash:${esc(p.splash)};--d:${((i % 5) * 0.05).toFixed(2)}s">
+      <a class="tile" href="#p-${esc(p.id)}">
+        <span class="tile__art">${
+          p.icon
+            ? `<img class="${p.iconPlain ? "is-plain" : ""}" src="${esc(p.icon)}" alt="" width="384" height="384" loading="lazy" decoding="async">`
+            : `<span>${esc(initials(p.name))}</span>`
+        }</span>
+        <span class="tile__name">${esc(p.name)}</span>
+        ${p.kind ? `<span class="tile__kind">${esc(p.kind)}</span>` : ""}
+      </a>
+    </li>`;
+
   $("#work").innerHTML = `
     <div class="wrap">
-      ${sectionHead("01", "Selected *work*", "Products I have worked on with their teams, from healthcare to travel.")}
+      ${sectionHead("01", "Selected *work*", "Products I have worked on with their teams, from healthcare to travel. Pick one, or scroll through them all.")}
+      ${featured.length > 2 ? `<ul class="tiles" id="projects">${featured.map(indexCard).join("")}</ul>` : ""}
       ${featured.map((p, i) => chapter(p, i, featured.length)).join("")}
       ${
         archive.length
@@ -662,6 +758,70 @@
       imgs[i].classList.add("is-on");
     }, 3200);
   });
+
+  /* "How it works": the phone shows the step being read. It plays by itself
+     while the phone is on screen, and stops at the first hover or tap. */
+  const stories = $$(".chapter")
+    .map((chapter) => {
+      const steps = $$(".steps li", chapter);
+      const slides = $$(".pstep", chapter);
+      if (!steps.length) return null;
+
+      const stage = $(".stage", chapter);
+      const tabs = $$("[data-tab]", chapter);
+      const story = { stage, set: 0, step: -1, auto: true, visible: false };
+
+      const setOf = (el) => +el.closest("[data-set]").dataset.set;
+      const mark = (el) =>
+        el.classList.toggle("is-on", setOf(el) === story.set && +el.dataset.step === story.step);
+
+      // -1 is the splash screen, then every step of the open tab.
+      story.show = (step) => {
+        story.step = step;
+        slides.forEach(mark);
+        steps.forEach(mark);
+        if (slides.length) stage.classList.toggle("is-story", step >= 0);
+      };
+      story.next = () => {
+        const count = steps.filter((el) => setOf(el) === story.set).length;
+        story.show(story.step + 1 < count ? story.step + 1 : -1);
+      };
+
+      steps.forEach((el) => {
+        const pick = () => {
+          story.auto = false;
+          story.show(+el.dataset.step);
+        };
+        el.addEventListener("click", pick);
+        if (finePointer) el.addEventListener("pointerenter", pick);
+      });
+
+      tabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          story.set = +tab.dataset.tab;
+          story.auto = false;
+          tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+          $$(".steps", chapter).forEach((ol) => (ol.hidden = setOf(ol) !== story.set));
+          story.show(0);
+        })
+      );
+      return story;
+    })
+    .filter(Boolean);
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const storyIO = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((en) => {
+          stories.find((s) => s.stage === en.target).visible = en.isIntersecting;
+        }),
+      { threshold: 0.5 }
+    );
+    stories.forEach((s) => storyIO.observe(s.stage));
+    setInterval(() => {
+      if (!document.hidden) stories.forEach((s) => s.visible && s.auto && s.next());
+    }, 3000);
+  }
 
   /* Copy email */
   $$("[data-copy]").forEach((btn) => {

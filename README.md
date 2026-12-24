@@ -24,4 +24,4 @@ Then open http://localhost:4173.
 
 ## Hosting
 
-Served by GitHub Pages straight from the `main` branch. Every push updates the live site.
+Served by GitHub Pages straight from the `main` branch. Every push updates the live site. When a push changes the CSS, the JS or the data, raise the `?v=` number in `index.html` so browsers do not mix old and new files.
