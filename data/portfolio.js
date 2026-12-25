@@ -555,9 +555,9 @@ window.PORTFOLIO = {
         {
           label: "Shop",
           steps: [
-            { title: "Find the product", text: "Browse by category or brand, search by name, or scan a barcode.", screen: "assets/img/projects/purchasing-platform/shamiate.webp" },
+            { title: "Find the product", text: "Browse by category or brand, search by name, or scan a barcode." },
             { title: "Set the quantity", text: "Straight from the list, up to what is in stock, and the cart counter follows." },
-            { title: "Check the cart", text: "Price per piece and per box, then the subtotal, taxes, delivery and total.", screen: "assets/img/projects/purchasing-platform/cart.webp" },
+            { title: "Check the cart", text: "Price per piece and per box, then the subtotal, taxes, delivery and total." },
             { title: "Choose the shop", text: "An owner with several shops picks the one to deliver to, then confirms the order." },
             { title: "Keep the invoice", text: "Filter invoices by payment status and download any of them as a PDF." },
           ],
@@ -575,10 +575,10 @@ window.PORTFOLIO = {
         {
           label: "Brands",
           steps: [
-            { title: "Shamiate", text: "Food and drinks for shops, in green, with a Home tab of its own.", screen: "assets/img/projects/purchasing-platform/shamiate.webp" },
-            { title: "Souk Delices", text: "The same list and cart in navy, with a different catalogue.", screen: "assets/img/projects/purchasing-platform/souk.webp" },
-            { title: "MKS Pharma", text: "This brand adds a France and UAE filter above the products.", screen: "assets/img/projects/purchasing-platform/mks-pharma.webp" },
-            { title: "Maison Luxury", text: "Gold accents and a different catalogue, on the same screens.", screen: "assets/img/projects/purchasing-platform/maison-luxury.webp" },
+            { title: "Shamiate", text: "Food and drinks for shops, in green, with a Home tab of its own." },
+            { title: "Souk Delices", text: "The same list and cart in navy, with a different catalogue." },
+            { title: "MKS Pharma", text: "This brand adds a France and UAE filter above the products." },
+            { title: "Maison Luxury", text: "Gold accents and a different catalogue, on the same screens." },
           ],
         },
       ],
