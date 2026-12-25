@@ -449,7 +449,7 @@ window.PORTFOLIO = {
       color: "#FFD700",
       splash: "#FFFFFF",
       icon: "assets/img/projects/dr-bob/icon.png",
-      cover: "assets/img/projects/dr-bob/half-coin.webp",
+      cover: "assets/img/projects/dr-bob/welcome.webp",
       iconPlain: true,
       screens: [],
       tagline: "A brushing coach for children: two minutes, twice a day, and a gold coin to earn.",
@@ -531,7 +531,6 @@ window.PORTFOLIO = {
       color: "#2AC06B",
       splash: "#005826",
       icon: "assets/img/projects/purchasing-platform/icon.png",
-      cover: "assets/img/projects/purchasing-platform/cart.webp",
       screens: [],
       tagline: "A wholesale ordering app for shops, published under four brands from one codebase.",
       summary: [
@@ -622,6 +621,7 @@ window.PORTFOLIO = {
       color: "#6A8DFF",
       splash: "#102250",
       icon: "assets/img/projects/your-system/icon.png",
+      cover: "assets/img/projects/your-system/catalogue.webp",
       screens: [],
       tagline: "A wholesaler's shop and stockroom in one app, branded for each company that uses it.",
       summary: [
@@ -646,10 +646,10 @@ window.PORTFOLIO = {
         {
           label: "Order",
           steps: [
-            { title: "Browse or search", text: "The catalogue opens as a list or as a grid, whichever suits the shop." },
-            { title: "Scan to add", text: "A scan adds the product to the cart or simply opens it, depending on the workspace setting." },
-            { title: "Adjust the cart", text: "Order by the piece or by the box, and change quantities at any time." },
-            { title: "Confirm", text: "Check the totals on one last screen before the order leaves." },
+            { title: "Browse or search", text: "The catalogue opens as a list or as a grid, whichever suits the shop.", screen: "assets/img/projects/your-system/catalogue.webp" },
+            { title: "Scan to add", text: "A scan adds the product to the cart or simply opens it, depending on the workspace setting.", screen: "assets/img/projects/your-system/list.webp" },
+            { title: "Adjust the cart", text: "Order by the piece or by the box, and change quantities at any time.", screen: "assets/img/projects/your-system/product.webp" },
+            { title: "Confirm", text: "Check the totals on one last screen before the order leaves.", screen: "assets/img/projects/your-system/confirm.webp" },
             { title: "Reopen it later", text: "Past orders stay in the app, each with a summary to print." },
           ],
         },
