@@ -7,7 +7,7 @@ index.html              page shell and meta tags
 data/portfolio.js       ALL content: profile, experience, projects
 assets/css/style.css    how it looks
 assets/js/app.js        renders the page from the data and adds the motion
-assets/img/projects/    one folder per project: icon.png, screen-1.png …
+assets/img/projects/    one folder per project: icon.png and app screens (624x1386 .webp)
 ```
 
 ## Editing content

@@ -115,7 +115,9 @@
   const featured = projects.filter((p) => p.featured !== false);
   const archive = projects.filter((p) => p.featured === false);
   const hooks = projects.filter((p) => p.hook);
-  const deck = featured.filter((p) => p.type === "mobile").slice(0, 4);
+  // The hero phones: projects with a real screen first.
+  const mobile = featured.filter((p) => p.type === "mobile");
+  const deck = mobile.filter((p) => p.cover).concat(mobile.filter((p) => !p.cover)).slice(0, 4);
 
   /* ---------- Mock-ups ---------- */
 
@@ -125,18 +127,23 @@
       .map((j) => ({ label: j.label, steps: list(j.steps) }))
       .filter((j) => j.steps.length);
 
-  // Story slides shown inside the phone. They repeat the "How it works" list
-  // as large type; they are not app screens.
+  // Story slides shown inside the phone: the real app screen of a step when it
+  // has one, otherwise the step itself as large type.
   const storySlides = (p) =>
     journeysOf(p)
       .map((j, set) =>
         j.steps
           .map(
-            (s, i) => `<div class="pstep" data-set="${set}" data-step="${i}">
+            (s, i) => `<div class="pstep${s.screen ? " pstep--screen" : ""}" data-set="${set}" data-step="${i}">
+              ${
+                s.screen
+                  ? `<img src="${esc(s.screen)}" alt="" width="624" height="1386" loading="lazy" decoding="async">
+                     <div class="pstep__cap"><span class="pstep__title">${esc(s.title)}</span></div>`
+                  : `<span class="pstep__num">${pad2(i + 1)}</span>
+                     <span class="pstep__title">${esc(s.title)}</span>
+                     <span class="pstep__text">${esc(s.text)}</span>`
+              }
               <div class="pstep__bars">${j.steps.map((_, k) => `<i${k <= i ? ' class="is-done"' : ""}></i>`).join("")}</div>
-              <span class="pstep__num">${pad2(i + 1)}</span>
-              <span class="pstep__title">${esc(s.title)}</span>
-              <span class="pstep__text">${esc(s.text)}</span>
             </div>`
           )
           .join("")
@@ -144,12 +151,12 @@
       .join("");
 
   function phone(p, withStory) {
-    const shots = list(p.screens);
+    const shots = !withStory && p.cover ? [p.cover] : list(p.screens);
     const inner = shots.length
       ? `<div class="phone__shots">${shots
           .map(
             (src, i) =>
-              `<img src="${esc(src)}" alt="${i === 0 ? esc(p.name + " app screenshot") : ""}" loading="lazy" decoding="async"${i === 0 ? ' class="is-on"' : ""}>`
+              `<img src="${esc(src)}" alt="${i === 0 ? esc(p.name + " app screenshot") : ""}" loading="${withStory ? "lazy" : "eager"}" decoding="async"${i === 0 ? ' class="is-on"' : ""}>`
           )
           .join("")}</div>`
       : `<div class="splash">
@@ -781,6 +788,8 @@
         slides.forEach(mark);
         steps.forEach(mark);
         if (slides.length) stage.classList.toggle("is-story", step >= 0);
+        // A real screen brings its own status bar.
+        stage.classList.toggle("is-screen", slides.some((el) => el.matches(".is-on.pstep--screen")));
       };
       story.next = () => {
         const count = steps.filter((el) => setOf(el) === story.set).length;

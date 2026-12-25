@@ -23,14 +23,17 @@
                 lightened automatically.
    - splash     phone screen background when there are no screenshots
    - icon       square app icon, 384px PNG
+   - cover      optional app screen for the phones at the top of the page. App
+                screens are 624x1386 WebP files in the project's image folder
    - screens    screenshots; when present they replace the splash and cycle
    - tagline, summary (string or array of paragraphs)
    - meta       [{ label, value }]  role, company, period, platforms …
    - facts      [{ value, label }]  up to 4 numbers, counted in the code
    - challenge  string              what makes the product hard to get right
-   - journeys   [{ label, steps: [{ title, text }] }]  "How it works". The steps
-                also play inside the phone; `label` is the tab name, needed
-                only when there is more than one journey
+   - journeys   [{ label, steps: [{ title, text, screen }] }]  "How it works". The
+                steps also play inside the phone: `screen` is the real app
+                screen of a step, and a step without one shows its text.
+                `label` is the tab name, needed only with several journeys
    - highlights [{ title, text }]   user-facing features
    - engineering [{ title, text }]  "under the hood" notes (a plain string works too)
    - stack      [string]
@@ -168,6 +171,7 @@ window.PORTFOLIO = {
       color: "#5B95FF",
       splash: "#065EEA",
       icon: "assets/img/projects/domecare/icon.png",
+      cover: "assets/img/projects/domecare/appointments.webp",
       screens: [],
       tagline: "A patient's whole health life in one app: find care, book it, keep the records.",
       summary: [
@@ -190,11 +194,11 @@ window.PORTFOLIO = {
       journeys: [
         {
           steps: [
-            { title: "Search for care", text: "Filter doctors, clinics, labs, radiology centres and pharmacies, or look around on the map." },
+            { title: "Search for care", text: "Filter doctors, clinics, labs, radiology centres and pharmacies, or look around on the map.", screen: "assets/img/projects/domecare/home.webp" },
             { title: "Book a free slot", text: "Open the doctor's calendar, choose a time that is still free and send the booking." },
-            { title: "Follow the visit", text: "The booking stays in the app, where the patient can follow it." },
+            { title: "Follow the visit", text: "The booking stays in the app, where the patient can follow it.", screen: "assets/img/projects/domecare/appointments.webp" },
             { title: "Read the report", text: "Diagnoses, medications, allergies and follow-ups, grouped by the doctor who wrote them." },
-            { title: "Take the medicine", text: "Order it to an address and set reminders, even for several medications at once." },
+            { title: "Take the medicine", text: "Order it to an address and set reminders, even for several medications at once.", screen: "assets/img/projects/domecare/medications.webp" },
           ],
         },
       ],
@@ -235,6 +239,7 @@ window.PORTFOLIO = {
       color: "#4DBBFF",
       splash: "#065EEA",
       icon: "assets/img/projects/domecare-clinic/icon.png",
+      cover: "assets/img/projects/domecare-clinic/requests.webp",
       screens: [],
       tagline: "The doctor's side: appointments, patient files and prescriptions, in a pocket.",
       summary: [
@@ -257,10 +262,10 @@ window.PORTFOLIO = {
       journeys: [
         {
           steps: [
-            { title: "Set the hours", text: "Working hours and session length are set by the doctor and shape the clinic's schedule." },
-            { title: "Answer requests", text: "Approve or reject each request, book a patient directly, or cancel several visits at once." },
+            { title: "Set the hours", text: "Working hours and session length are set by the doctor and shape the clinic's schedule.", screen: "assets/img/projects/domecare-clinic/profile.webp" },
+            { title: "Answer requests", text: "Approve or reject each request, book a patient directly, or cancel several visits at once.", screen: "assets/img/projects/domecare-clinic/requests.webp" },
             { title: "Open the file", text: "Health info, current medications and past prescriptions of the patient, on DomeCare or outside it." },
-            { title: "Write the prescription", text: "Search the drug database, or scan a box, and add each medicine to the patient's prescription." },
+            { title: "Write the prescription", text: "Search the drug database, or scan a box, and add each medicine to the patient's prescription.", screen: "assets/img/projects/domecare-clinic/prescription.webp" },
             { title: "Keep it as a template", text: "A prescription the doctor writes often is saved once and used again for the next case." },
           ],
         },
@@ -444,6 +449,7 @@ window.PORTFOLIO = {
       color: "#FFD700",
       splash: "#FFFFFF",
       icon: "assets/img/projects/dr-bob/icon.png",
+      cover: "assets/img/projects/dr-bob/half-coin.webp",
       iconPlain: true,
       screens: [],
       tagline: "A brushing coach for children: two minutes, twice a day, and a gold coin to earn.",
@@ -469,9 +475,9 @@ window.PORTFOLIO = {
         {
           label: "Child",
           steps: [
-            { title: "Open the month", text: "A map with one coin for every day. It scrolls to today, and today's coin is the only one that can be tapped." },
-            { title: "Brush with the video", text: "A full-screen video sets the pace for about two minutes, and the screen stays awake." },
-            { title: "Win half a coin", text: "After the first brushing, the silver coin of the day turns half gold." },
+            { title: "Open the month", text: "A map with one coin for every day. It scrolls to today, and today's coin is the only one that can be tapped.", screen: "assets/img/projects/dr-bob/month.webp" },
+            { title: "Brush with the video", text: "A full-screen video sets the pace for about two minutes, and the screen stays awake.", screen: "assets/img/projects/dr-bob/brushing.webp" },
+            { title: "Win half a coin", text: "After the first brushing, the silver coin of the day turns half gold.", screen: "assets/img/projects/dr-bob/half-coin.webp" },
             { title: "Finish the coin", text: "The second brushing of the day turns it fully gold." },
             { title: "Watch the month fill up", text: "The history counts brushings, perfect days and partial days." },
           ],
@@ -479,8 +485,8 @@ window.PORTFOLIO = {
         {
           label: "Parent",
           steps: [
-            { title: "Start right away", text: "Begin as a guest or with an account, then choose the language and the orientation." },
-            { title: "Add the children", text: "A name and an avatar for each child, all under one account." },
+            { title: "Start right away", text: "Begin as a guest or with an account, then choose the language and the orientation.", screen: "assets/img/projects/dr-bob/welcome.webp" },
+            { title: "Add the children", text: "A name and an avatar for each child, all under one account.", screen: "assets/img/projects/dr-bob/children.webp" },
             { title: "Download once", text: "Videos and pictures are saved on the phone, so brushing also works offline." },
             { title: "Add the dentist", text: "Type the dentist's number or scan the QR code to load the videos prepared for that dentist." },
             { title: "Set the reminders", text: "Up to ten times a day, separately for each child." },
@@ -525,6 +531,7 @@ window.PORTFOLIO = {
       color: "#2AC06B",
       splash: "#005826",
       icon: "assets/img/projects/purchasing-platform/icon.png",
+      cover: "assets/img/projects/purchasing-platform/cart.webp",
       screens: [],
       tagline: "A wholesale ordering app for shops, published under four brands from one codebase.",
       summary: [
@@ -549,9 +556,9 @@ window.PORTFOLIO = {
         {
           label: "Shop",
           steps: [
-            { title: "Find the product", text: "Browse by category or brand, search by name, or scan a barcode." },
+            { title: "Find the product", text: "Browse by category or brand, search by name, or scan a barcode.", screen: "assets/img/projects/purchasing-platform/shamiate.webp" },
             { title: "Set the quantity", text: "Straight from the list, up to what is in stock, and the cart counter follows." },
-            { title: "Check the cart", text: "Price per piece and per box, then the subtotal, taxes, delivery and total." },
+            { title: "Check the cart", text: "Price per piece and per box, then the subtotal, taxes, delivery and total.", screen: "assets/img/projects/purchasing-platform/cart.webp" },
             { title: "Choose the shop", text: "An owner with several shops picks the one to deliver to, then confirms the order." },
             { title: "Keep the invoice", text: "Filter invoices by payment status and download any of them as a PDF." },
           ],
@@ -564,6 +571,15 @@ window.PORTFOLIO = {
             { title: "Enter what was picked", text: "The quantity cannot go above what the shop ordered." },
             { title: "See what is missing", text: "Green for complete, orange for partial and red for nothing picked." },
             { title: "Confirm", text: "The preparation is validated, and a supervisor can check it afterwards." },
+          ],
+        },
+        {
+          label: "Brands",
+          steps: [
+            { title: "Shamiate", text: "Food and drinks for shops, in green, with a Home tab of its own.", screen: "assets/img/projects/purchasing-platform/shamiate.webp" },
+            { title: "Souk Delices", text: "The same list and cart in navy, with a different catalogue.", screen: "assets/img/projects/purchasing-platform/souk.webp" },
+            { title: "MKS Pharma", text: "This brand adds a France and UAE filter above the products.", screen: "assets/img/projects/purchasing-platform/mks-pharma.webp" },
+            { title: "Maison Luxury", text: "Gold accents and a different catalogue, on the same screens.", screen: "assets/img/projects/purchasing-platform/maison-luxury.webp" },
           ],
         },
       ],

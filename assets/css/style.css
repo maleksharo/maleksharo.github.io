@@ -904,6 +904,39 @@ a {
   opacity: 0.82;
 }
 
+/* A step with a real screen: the screenshot fills the phone, and a small
+   sheet in the app's colour names the step. */
+.pstep--screen {
+  padding: 0;
+  background: var(--splash);
+}
+
+.pstep--screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pstep__cap {
+  position: relative;
+  padding: 6cqw 9cqw 15cqw;
+  border-radius: 7cqw 7cqw 0 0;
+  background: var(--splash);
+  box-shadow: 0 -3cqw 9cqw rgba(0, 0, 0, 0.2);
+}
+
+.pstep__cap .pstep__title {
+  display: block;
+  font-size: 8.4cqw;
+}
+
+.stage.is-screen .phone__status {
+  opacity: 0;
+}
+
 .pstep__bars {
   position: absolute;
   inset: auto 9cqw 8cqw;
